@@ -4,6 +4,10 @@ from database import get_connection
 from datetime import datetime
 from auth import login_user, is_authenticated, render_sidebar_user
 
+#  PRIMERO crear/verificar la base
+init_db()
+
+#  DESPUÉS configurar la app
 st.set_page_config(
     page_title="Fire Boss Inventario",
     page_icon="📦",
@@ -15,8 +19,6 @@ st.set_page_config(
         "About": "Sistema de Inventario y Ventas para Fire Boss"
     }
 )
-
-init_db()
 
 def obtener_resumen():
     conn = get_connection()

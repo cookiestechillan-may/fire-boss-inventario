@@ -21,7 +21,8 @@ def init_db():
     CREATE TABLE IF NOT EXISTS clientes (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         nombre TEXT NOT NULL,
-        telefono TEXT
+        telefono TEXT,
+        activo INTEGER NOT NULL DEFAULT 1
     )
     """)
 
@@ -75,6 +76,11 @@ def init_db():
         activo INTEGER NOT NULL DEFAULT 1
     )
     """)
+
+    # ===== MIGRACIÓN CLIENTES.ACTIVO SI LA TABLA YA EXISTÍA =====
+    columnas_clientes = [row[1] for row in cur.execute("PRAGMA table_info(clientes)").fetchall()]
+    if "activo" not in columnas_clientes:
+        cur.execute("ALTER TABLE clientes ADD COLUMN activo INTEGER NOT NULL DEFAULT 1")
 
     # Crear admin por defecto si no existe ningún usuario
     existe_usuario = cur.execute("""
